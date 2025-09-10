@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-q@vs!7n*gxuw9&mme$^1uqa52@gtx$+gm6ioc#fv5b_b6*uu@_
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['investmentseasy.onrender.com']
 
 
 # Application definition
@@ -128,3 +128,13 @@ MEDIA_URL = '/media/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Optional: WhiteNoise for production
+MIDDLEWARE = [
+    'whitenoise.middleware.WhiteNoiseMiddleware',  # add this
+    'django.middleware.security.SecurityMiddleware',
+    # ... rest of middlewares
+]
+
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
